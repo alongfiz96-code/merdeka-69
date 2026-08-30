@@ -1,6 +1,3 @@
-/* =========================================================
-   1) LUKIS BENDERA JALUR GEMILANG (offscreen, resolusi tinggi)
-   ========================================================= */
 const FLAG_W = 1200;
 const FLAG_H = 600;
 
@@ -55,9 +52,6 @@ function drawFlag() {
 }
 drawFlag();
 
-/* =========================================================
-   2) RENDER BENDERA BERKIBAR (teknik gelombang lajur)
-   ========================================================= */
 const flagCanvas = document.getElementById('flagCanvas');
 const flagCtx = flagCanvas.getContext('2d');
 
@@ -110,9 +104,6 @@ function renderFlag() {
 }
 renderFlag();
 
-/* =========================================================
-   3) ANIMASI BUNGA API REALISTIK (streak + additive glow)
-   ========================================================= */
 const canvas = document.getElementById('fireworks');
 const ctx = canvas.getContext('2d');
 
@@ -138,7 +129,7 @@ class Spark {
   constructor(x, y, color, opts = {}) {
     this.x = x;
     this.y = y;
-    this.px = x; // kedudukan sebelum (untuk streak)
+    this.px = x; 
     this.py = y;
     this.color = color;
     const angle = opts.angle ?? Math.random() * Math.PI * 2;
@@ -220,7 +211,7 @@ class Rocket {
     const type = Math.random();
 
     if (type < 0.55) {
-      // Peony: bulatan pancaran sekata
+   
       const count = 70 + Math.floor(Math.random() * 40);
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + rand(-0.05, 0.05);
@@ -229,7 +220,7 @@ class Rocket {
         particles.push(new Spark(this.x, this.y, color, { angle, speed, decay: rand(0.009, 0.016) }));
       }
     } else if (type < 0.8) {
-      // Willow: jatuh perlahan dengan ekor panjang
+   
       const count = 60 + Math.floor(Math.random() * 30);
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + rand(-0.05, 0.05);
@@ -240,7 +231,7 @@ class Rocket {
         }));
       }
     } else {
-      // Crackle: kilauan halus berkelip putih/emas
+       
       const count = 90 + Math.floor(Math.random() * 50);
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
@@ -252,7 +243,6 @@ class Rocket {
       }
     }
 
-    // Kilat pusat letupan (flash)
     flashes.push({ x: this.x, y: this.y, life: 1, r: rand(18, 30) });
   }
 
@@ -289,7 +279,7 @@ for (let i = 0; i < 3; i++) {
 }
 
 function animate() {
-  // Latar gelap pekat (bukan lut sinar) supaya streak nampak tajam, bukan berkabus
+
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = 'rgba(4, 5, 20, 0.32)';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
