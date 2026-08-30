@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #05061a;
+}
+
+/* ---------- Langit malam ---------- */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 20%, #1a1a4d 0%, #0a0a2e 45%, #050512 100%);
+  z-index: 0;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 60%, #fff, transparent),
+    radial-gradient(2px 2px at 60% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 25% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 85%, #fff, transparent),
+    radial-gradient(2px 2px at 15% 50%, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 300px 300px;
+  opacity: 0.6;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 0.8; }
+}
+
+/* ---------- Bunga api ---------- */
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+/* ---------- Kandungan utama ---------- */
+.content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  text-align: center;
+}
+
+.flag-wrapper {
+  position: relative;
+  width: min(78vw, 560px);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+  opacity: 0;
+  transform: translateY(70px);
+  animation: riseIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+.flag {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.greeting {
+  color: #fff;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: riseIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.greeting h1 {
+  font-size: clamp(20px, 4.2vw, 46px);
+  letter-spacing: 2px;
+  line-height: 1.3;
+  color: #ffcc00;
+  text-shadow: 0 0 12px rgba(255, 204, 0, 0.7), 0 4px 10px rgba(0,0,0,0.6);
+  animation: glow 3.5s ease-in-out infinite;
+}
+
+.greeting h2 {
+  margin-top: 10px;
+  font-size: clamp(18px, 3.6vw, 38px);
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+
+.greeting .number {
+  color: #cc0000;
+  -webkit-text-stroke: 1px #ffcc00;
+  font-size: 1.15em;
+}
+
+.greeting .date {
+  margin-top: 14px;
+  font-size: clamp(11px, 1.6vw, 16px);
+  letter-spacing: 4px;
+  color: #dddddd;
+  opacity: 0.85;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(255, 204, 0, 0.55), 0 4px 10px rgba(0,0,0,0.6); }
+  50%      { text-shadow: 0 0 20px rgba(255, 204, 0, 0.9), 0 4px 10px rgba(0,0,0,0.6); }
+}
+
+@media (max-width: 500px) {
+  .content { gap: 18px; }
+}
